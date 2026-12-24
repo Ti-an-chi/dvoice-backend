@@ -1,0 +1,22 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon dev-server.js",
+    "run": {
+      "dev": "nodemon dev-server.js"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.34.9",
+  "dependencies": {
+    "aws4fetch": "^1.0.20",
+    "itty-router": "^5.0.24"
+  }
+}
