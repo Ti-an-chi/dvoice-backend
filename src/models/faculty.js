@@ -30,7 +30,9 @@ export const FacultyModel = {
   },
 
   findById(id) {
-    return facultyStore.get(String(id)) || null;
+    const faculty = facultyStore.get(String(id));
+    console.log('Finding faculty by ID:', id, 'Result:', faculty);
+    return faculty || null;
   },
 
   findByName(name) {

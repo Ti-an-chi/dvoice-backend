@@ -148,6 +148,7 @@ export const resourceController = {
     for (const field of ['title', 'code', 'courseTitle', 'facultyId']) {
       if (!body[field]) return badRequest(`${field} is required`);
     }
+    console.log('Creating resource for faculty:', body.facultyId);
     const faculty = FacultyModel.findById(body.facultyId);
     if (!faculty) return badRequest('Unknown faculty');
   
