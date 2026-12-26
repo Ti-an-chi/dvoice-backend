@@ -1,0 +1,14 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "dvoice-backend",
+    "main": "src/index.js",
+    "compatibility_date": "2026-12-25",
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "dvoice-main",
+            "database_id": "15c0aaf5-3cd9-42f6-9e66-67fb05966529",
+            "remote": true
+        }
+    ],
+}

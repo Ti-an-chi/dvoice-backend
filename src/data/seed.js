@@ -1,14 +1,16 @@
 // data/seed.js
-import { newId } from '../utils/id.js';
+
+const fixedId = (number) =>
+  `00000000-0000-4000-8000-${String(number).padStart(12, '0')}`;
 
 // Parent table: faculties
 export const MOCK_FACULTIES = [
-  { id: newId(), name: 'Science' },
-  { id: newId(), name: 'Engineering' },
-  { id: newId(), name: 'Arts' },
-  { id: newId(), name: 'Social Sciences' },
-  { id: newId(), name: 'Health Sciences' },
-  { id: newId(), name: 'Law' }
+  { id: fixedId(1), name: 'Science' },
+  { id: fixedId(2), name: 'Engineering' },
+  { id: fixedId(3), name: 'Arts' },
+  { id: fixedId(4), name: 'Social Sciences' },
+  { id: fixedId(5), name: 'Health Sciences' },
+  { id: fixedId(6), name: 'Law' }
 ];
 
 const getFacultyId = (facultyName) => {
@@ -51,18 +53,18 @@ const RAW_MOCK_RESOURCES = [
   { title: 'Political Science Lecture Slides', code: 'POL 101', courseTitle: 'Intro to Political Science', type: 'Slide / presentation', format: 'PPTX', faculty: 'Social Sciences', level: '100', contributor: 'Dr. Bello', date: '2024-09-16', downloads: 123 }
 ];
 
-// Map raw data to include deterministic UUID string IDs
-export const MOCK_RESOURCES = RAW_MOCK_RESOURCES.map((item) => ({
-  id: newId(),
+// These IDs are deterministic, so the seeded resource-to-faculty links remain stable.
+export const MOCK_RESOURCES = RAW_MOCK_RESOURCES.map((item, index) => ({
+  id: fixedId(index + 7),
   facultyId: getFacultyId(item.faculty),
   ...item
 }));
 
 export const MOCK_GROUPS = [
-  { id: newId(), name: 'Igbo Students Association', description: 'General body for Igbo students across all faculties.', whatsapp: 'https://chat.whatsapp.com/xxxx', external: null },
-  { id: newId(), name: 'Yoruba Students Union', description: 'Cultural, academic, and welfare support for Yoruba students.', whatsapp: null, external: 'https://ysu.example.edu.ng' },
-  { id: newId(), name: 'Hausa Students Society', description: null, whatsapp: 'https://chat.whatsapp.com/yyyy', external: null },
-  { id: newId(), name: 'NAOSS', description: 'National Association of Ondo Student Society', whatsapp: 'https://chat.whatsapp.com/zzz' }
+  { id: fixedId(37), name: 'Igbo Students Association', description: 'General body for Igbo students across all faculties.', whatsapp: 'https://chat.whatsapp.com/xxxx', external: null },
+  { id: fixedId(38), name: 'Yoruba Students Union', description: 'Cultural, academic, and welfare support to Yoruba students.', whatsapp: null, external: 'https://ysu.example.edu.ng' },
+  { id: fixedId(39), name: 'Hausa Students Society', description: null, whatsapp: 'https://chat.whatsapp.com/yyyy', external: null },
+  { id: fixedId(40), name: 'NAOSS', description: 'National Association of Ondo Student Society', whatsapp: 'https://chat.whatsapp.com/zzz', external: null }
 ];
 
 export const FILTER_OPTIONS = {
@@ -73,7 +75,7 @@ export const FILTER_OPTIONS = {
 };
 
 export const MOCK_USER = {
-  id: newId(), // Added ID for consistency
+  id: fixedId(41),
   name: 'Imtiaz',
   email: 'imtiaz@student.edu.ng',
   faculty: 'Science',
@@ -83,7 +85,7 @@ export const MOCK_USER = {
 
 export const MOCK_NEWS = [
   {
-    id: newId(),
+    id: fixedId(42),
     headline: 'Faculty of Science opens new computer lab',
     excerpt: 'The new lab adds 60 workstations and will be available to 200- and 300-level students from next week.',
     date: '2026-10-16',
@@ -97,7 +99,7 @@ export const MOCK_NEWS = [
     ]
   },
   {
-    id: newId(),
+    id: fixedId(43),
     headline: 'First semester examination timetable released',
     excerpt: 'Students are advised to check their departmental schedules and resolve registration issues before examinations begin.',
     date: '2026-10-14',
@@ -111,7 +113,7 @@ export const MOCK_NEWS = [
     ]
   },
   {
-    id: newId(),
+    id: fixedId(44),
     headline: 'A note on the new student support fund',
     excerpt: 'Applications for the proposed student support fund are expected to open next month. Here is what students should know.',
     date: '2026-10-12',
@@ -125,7 +127,7 @@ export const MOCK_NEWS = [
     ]
   },
   {
-    id: newId(),
+    id: fixedId(45),
     headline: 'Students encouraged to explore available learning resources',
     excerpt: 'From lecture materials to presentations and study guides, students can make better use of available academic resources.',
     date: '2026-10-10',
@@ -139,7 +141,7 @@ export const MOCK_NEWS = [
     ]
   },
   {
-    id: newId(),
+    id: fixedId(46),
     headline: 'Campus associations: a guide for new students',
     excerpt: 'Discover how indigenous and student associations can help you build connections and find a sense of belonging on campus.',
     date: '2026-10-08',
@@ -153,7 +155,7 @@ export const MOCK_NEWS = [
     ]
   },
   {
-    id: newId(),
+    id: fixedId(47),
     headline: 'Five practical ways to prepare for examination season',
     excerpt: 'A realistic revision timetable, consistent practice, and adequate rest can help you approach examinations with greater confidence.',
     date: '2026-10-06',
@@ -168,7 +170,7 @@ export const MOCK_NEWS = [
     ]
   },
   {
-    id: newId(),
+    id: fixedId(48),
     headline: 'D’voice expands its student information initiative',
     excerpt: 'The platform is working towards making campus information, educational materials, and student opportunities easier to find.',
     date: '2026-10-04',
@@ -182,7 +184,7 @@ export const MOCK_NEWS = [
     ]
   },
   {
-    id: newId(),
+    id: fixedId(49),
     headline: 'New week, new opportunities to learn and connect',
     excerpt: 'Explore useful resources, keep up with campus updates, and take one practical step towards your academic goals this week.',
     date: '2026-10-01',

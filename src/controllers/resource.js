@@ -1,7 +1,7 @@
 import { FacultyModel, ResourceModel } from '../models/index.js';
 import { ok, created, badRequest, notFound, conflict } from '../utils/response.js';
 import { generateUploadUrl, generateDownloadUrl } from '../data/storage.js';
-import { randomUUID } from 'node:crypto';
+import { newId } from '../utils/id.js';
 
 const MIN_PUBLISHED = 3;
 
@@ -103,7 +103,7 @@ export const resourceController = {
       .slice(0, 120);
   
     const prefix = (folder || 'resources').replace(/[^\w\-/]+/g, '');
-    const key = `${prefix}/${randomUUID()}-${safeName}`;
+    const key = `${prefix}/${newId()}-${safeName}`;
   
     try {
       const url = await generateUploadUrl(env, { key, contentType, expiresIn: 900 });
